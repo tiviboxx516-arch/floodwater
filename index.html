@@ -7,10 +7,17 @@
   <meta name="description" content="Dự án KHKT FloodWater: Hệ thống IoT giám sát mực nước, theo dõi mưa và cảnh báo nguy cơ ngập tích hợp ứng dụng máy tính và AI — Lớp 10A8 THPT Hoành Bồ." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500;1,700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Chuyển tới nội dung chính</a>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scrollProgress"></div>
+  </div>
+
   <!-- Header / Navbar -->
   <header class="navbar" id="top">
     <div class="container nav-inner">
@@ -21,7 +28,7 @@
           <span class="brand-sub">KHKT · THPT Hoành Bồ</span>
         </div>
       </a>
-      <nav class="nav-links" id="navLinks">
+      <nav class="nav-links" id="navLinks" aria-label="Điều hướng chính">
         <a href="#overview">Tổng quan</a>
         <a href="#simulator">Mô phỏng</a>
         <a href="#hardware">Phần cứng</a>
@@ -31,42 +38,41 @@
       </nav>
       <div class="nav-actions">
         <a href="#simulator" class="btn btn-primary btn-sm">Thử trạm đo</a>
-        <button class="nav-toggle" id="navToggle" aria-label="Mở menu">
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="navLinks">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 
+  <main id="main-content">
+
   <!-- Hero Section -->
   <section class="hero">
+    <canvas id="heroSonarCanvas" class="hero-sonar-canvas" aria-hidden="true"></canvas>
     <div class="hero-bg-grid"></div>
     <div class="hero-glow hero-glow-1"></div>
     <div class="hero-glow hero-glow-2"></div>
     <div class="container hero-grid">
       <div class="hero-content">
-        <div class="hero-badges">
-          <span class="badge badge-cyan">Cuộc thi KHKT 2026</span>
-          <span class="badge badge-outline">Lĩnh vực: Hệ Thống Nhúng</span>
-          <span class="badge badge-outline">Lớp 10A8 · THPT Hoành Bồ</span>
+        <div class="hero-eyebrow mono">
+          <span class="eyebrow-slash">/</span> KHKT 2026 · HỆ THỐNG NHÚNG · LỚP 10A8 THPT HOÀNH BỒ
         </div>
-        <h1 class="hero-title">
-          <span class="text-gradient">FloodWater</span><br />
-          Hệ thống IoT giám sát mực nước, theo dõi mưa &amp; cảnh báo nguy cơ ngập
+        <h1 class="hero-title" id="heroHeadline">
+          <span class="hero-display-line display-font shimmer-text" data-split="chars">FLOODWATER</span>
+          <span class="hero-editorial-line" data-split="words">
+            Giám sát mực nước &amp; <span class="hl-mark">cảnh báo sớm</span>
+          </span>
+          <span class="hero-serif-accent serif-italic" data-split="words">trước khi nước dâng.</span>
         </h1>
-        <p class="hero-desc">
-          Giải bài toán cấp thiết <em>“Nước còn cách ngưỡng nguy hiểm bao lâu?”</em> bằng trạm đo ESP32 chi phí thấp (<strong>197.000đ</strong>), lọc nhiễu đa tầng, chạy độc lập với pin mặt trời UPS 5V và truyền dữ liệu thời gian thực qua MQTT tới ứng dụng Windows &amp; iPhone.
+        <p class="hero-desc hero-reveal">
+          Giải bài toán cấp thiết <em class="kinetic-hover">“Nước còn cách ngưỡng nguy hiểm bao lâu?”</em> bằng trạm đo ESP32 chi phí <strong>197.000đ</strong>, lọc nhiễu 4 tầng, dự phòng pin mặt trời UPS 5V và truyền dữ liệu MQTT thời gian thực tới Windows &amp; iPhone.
         </p>
 
         <div class="hero-meta-authors">
-          <div class="meta-chip">
-            <span class="meta-label">Học sinh thực hiện:</span>
-            <strong>La Minh Khánh &amp; Bùi Thị Thanh Huyền</strong>
-          </div>
-          <div class="meta-chip">
-            <span class="meta-label">GVHD:</span>
-            <strong>Cô Phạm Lệ Quỳnh Trang</strong>
-          </div>
+          <span>Thực hiện: <strong>La Minh Khánh &amp; Bùi Thị Thanh Huyền</strong></span>
+          <span class="meta-sep" aria-hidden="true">·</span>
+          <span>GVHD: <strong>Cô Phạm Lệ Quỳnh Trang</strong></span>
         </div>
 
         <div class="hero-cta">
@@ -74,23 +80,26 @@
             <span>Trải nghiệm mô phỏng trạm đo</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
-          <a href="#experiments" class="btn btn-ghost btn-lg">Xem số liệu kiểm chứng</a>
+          <a href="#experiments" class="btn btn-text-link">
+            <span>Xem số liệu đối chứng</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
         </div>
 
-        <div class="hero-kpis">
-          <div class="kpi-card">
-            <span class="kpi-val mono">0,62 cm</span>
+        <div class="hero-kpis-bare">
+          <div class="kpi-bare-item">
+            <span class="kpi-val mono count-up" data-target="0.62" data-decimals="2" data-suffix=" cm">0,62 cm</span>
             <span class="kpi-lbl">Sai số MAE toàn dải</span>
           </div>
-          <div class="kpi-card">
-            <span class="kpi-val mono">98,9%</span>
+          <div class="kpi-bare-item">
+            <span class="kpi-val mono count-up" data-target="98.9" data-decimals="1" data-suffix="%">98,9%</span>
             <span class="kpi-lbl">Tỷ lệ nhận gói MQTT</span>
           </div>
-          <div class="kpi-card">
-            <span class="kpi-val mono">0,82 s</span>
+          <div class="kpi-bare-item">
+            <span class="kpi-val mono count-up" data-target="0.82" data-decimals="2" data-suffix=" s">0,82 s</span>
             <span class="kpi-lbl">Độ trễ hiển thị TB</span>
           </div>
-          <div class="kpi-card">
+          <div class="kpi-bare-item">
             <span class="kpi-val mono">5h 12'</span>
             <span class="kpi-lbl">Dự phòng UPS 5V</span>
           </div>
@@ -98,9 +107,9 @@
       </div>
 
       <div class="hero-visual">
-        <div class="visual-switcher">
-          <button class="v-tab active" data-img="assets/system-diagram.png" data-caption="Mô hình triển khai thực tế: Trạm ESP32 đặt trong nhà nối cảm biến siêu âm SRF05 có mái che ngoài trời">Sơ đồ triển khai</button>
-          <button class="v-tab" data-img="assets/future-vision.jpg" data-caption="Tầm nhìn ứng dụng: Hệ thống giám sát trong nhà (Dashboard) và trạm quan trắc ngoài trời">Tầm nhìn mở rộng</button>
+        <div class="visual-switcher" role="tablist" aria-label="Chọn góc nhìn minh họa">
+          <button class="v-tab active" type="button" role="tab" aria-selected="true" data-img="assets/system-diagram.png" data-caption="Mô hình triển khai thực tế: Trạm ESP32 đặt trong nhà nối cảm biến siêu âm SRF05 có mái che ngoài trời">Sơ đồ triển khai</button>
+          <button class="v-tab" type="button" role="tab" aria-selected="false" data-img="assets/future-vision.jpg" data-caption="Tầm nhìn ứng dụng: Hệ thống giám sát trong nhà (Dashboard) và trạm quan trắc ngoài trời">Tầm nhìn mở rộng</button>
         </div>
         <div class="hero-image-frame" id="heroImageFrame">
           <img src="assets/system-diagram.png" alt="Sơ đồ triển khai FloodWater" id="heroPreviewImg" class="zoomable" />
@@ -111,21 +120,33 @@
         </div>
       </div>
     </div>
+    <div class="wave-divider wave-dark-to-light" aria-hidden="true">
+      <svg viewBox="0 0 1440 64" preserveAspectRatio="none">
+        <path class="wave-path wave-back" d="M0,36 C240,64 480,8 720,36 C960,64 1200,8 1440,36 L1440,64 L0,64 Z" />
+        <path class="wave-path wave-front" d="M0,44 C320,14 640,62 960,32 C1160,14 1320,36 1440,46 L1440,64 L0,64 Z" />
+      </svg>
+    </div>
   </section>
 
-  <!-- Section 1: Problem & 4-Layer Architecture -->
-  <section class="section section-light" id="overview">
+  <!-- Section 1: Editorial Word-Scrub Thesis & 4-Layer Architecture -->
+  <section class="section section-light editorial-grid-bg" id="overview">
     <div class="container">
+      <div class="thesis-block">
+        <span class="section-tag">01 / Vấn đề &amp; Tầm nhìn</span>
+        <p class="thesis-scrub-text" data-word-scrub="true">
+          Ngập úng xảy ra nhanh hơn mắt thường kịp nhận biết. Một trạm đo 197.000đ biến xung siêu âm thô thành cảnh báo sớm bốn cấp — hoạt động bền bỉ ngay cả khi mất điện, mất mạng.
+        </p>
+      </div>
+
       <div class="section-header">
-        <span class="section-tag">01 · Vấn đề &amp; Giải pháp</span>
-        <h2>Từ quan sát thủ công đến chuỗi giám sát IoT khép kín</h2>
+        <h2 data-blur-reveal="true">Từ quan sát thủ công đến <span class="serif-italic accent-serif-dark">chuỗi giám sát khép kín</span></h2>
         <p>Các mô hình báo ngập đơn giản chỉ bật còi tại một ngưỡng cố định — không có chuỗi số liệu, không biết tốc độ dâng và ngừng hoạt động khi mất điện lưới.</p>
       </div>
 
       <div class="problem-solution-grid">
         <div class="problem-card">
           <div class="problem-img-wrap">
-            <img src="assets/urban-flood.jpg" alt="Tình trạng ngập cục bộ khi mưa lớn" class="zoomable" />
+            <img src="assets/urban-flood.jpg" alt="Tình trạng ngập cục bộ khi mưa lớn" class="zoomable" loading="lazy" />
             <span class="img-tag tag-danger">Thực trạng cấp thiết</span>
           </div>
           <div class="problem-body">
@@ -175,55 +196,133 @@
         </div>
       </div>
 
-      <!-- 9 Innovations Grid -->
+      <!-- 9 Innovations Architectural Matrix (Editorial Hairline Grid) -->
       <div class="innovations-header">
-        <h3>9 Điểm mới kỹ thuật của dự án</h3>
+        <span class="section-tag">ĐỘT PHÁ KỸ THUẬT</span>
+        <h3>9 điểm mới cốt lõi của hệ thống FloodWater</h3>
       </div>
-      <div class="innovations-grid">
-        <div class="inno-card">
-          <span class="inno-idx">01</span>
-          <h4>Chuỗi giám sát khép kín</h4>
-          <p>Đo → lọc → tính mực nước → TFT → relay → MQTT → App Windows &amp; iPhone xem từ xa không cần chung Wi-Fi.</p>
+      <div class="innovations-editorial-list">
+        <div class="inno-row"><span class="inno-idx mono">01</span><div><h4>Chuỗi giám sát khép kín</h4><p>Đo → lọc → tính mực nước → TFT → relay → MQTT → App Windows &amp; iPhone xem từ xa không cần chung Wi-Fi.</p></div></div>
+        <div class="inno-row"><span class="inno-idx mono">02</span><div><h4>Ước tính thời gian chạm ngưỡng</h4><p>Áp dụng Toán học 10 tính tốc độ dâng <code>v</code> và thời gian <code>T = (h_ngưỡng − h)/v</code> (ghi rõ ngoại suy tham khảo).</p></div></div>
+        <div class="inno-row"><span class="inno-idx mono">03</span><div><h4>Lọc nhiễu 4 tầng</h4><p>Median 3 mẫu → xác nhận bước nhảy 1,2 cm → EMA α=0,6 → deadband 0,2 cm, giảm độ lệch chuẩn từ 0,85 xuống 0,21 cm.</p></div></div>
+        <div class="inno-row"><span class="inno-idx mono">04</span><div><h4>Kết hợp Mực nước &amp; Mưa</h4><p>Hiệu chuẩn mốc khô FC-37 lưu Flash NVS, áp dụng hysteresis bật 20% / tắt 12% để chống nhấp nháy.</p></div></div>
+        <div class="inno-row"><span class="inno-idx mono">05</span><div><h4>Cảnh báo 4 mức + Chống dao động</h4><p>An toàn / Theo dõi / Cảnh báo / Nguy hiểm. Relay bơm bật ≥2,8 cm, tắt ≤0,2 cm, cần 2 mẫu xác nhận, lỗi thì OFF.</p></div></div>
+        <div class="inno-row"><span class="inno-idx mono">06</span><div><h4>Đo không chặn, đa lõi</h4><p>Ngắt CHANGE thay <code>pulseIn</code>; tách mạng sang Core 0 giúp màn hình TFT không bao giờ bị treo khi Wi-Fi chậm.</p></div></div>
+        <div class="inno-row"><span class="inno-idx mono">07</span><div><h4>Cấu hình không cần nạp lại code</h4><p>Captive portal <code>LMK-TramNuoc</code>, mDNS <code>lmk-tram.local</code> đổi Wi-Fi, topic MQTT và hiệu chuẩn mưa ngay trên web.</p></div></div>
+        <div class="inno-row"><span class="inno-idx mono">08</span><div><h4>MQTT Client tự cài đặt</h4><p>Tự viết giao thức MQTT 3.1.1 bằng C# (TcpClient) và JavaScript (WebSocket TLS) với cờ <code>retain</code>.</p></div></div>
+        <div class="inno-row"><span class="inno-idx mono">09</span><div><h4>Nguồn UPS 5V + Mặt trời</h4><p>2 pin 18650 (18,5 Wh) + tấm pin 6V/6W duy trì hoạt động liên tục 5 giờ 12 phút khi mất điện lưới.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pinned Connected Telemetry Scene (Inspired by XimiTech Section 04) -->
+  <section class="kinetic-story-section" id="kinetic-story" aria-label="Chuỗi xử lý 100 milliseconds của trạm FloodWater">
+    <div class="story-aurora" aria-hidden="true"></div>
+    <div class="container story-pinned-inner">
+      <div class="story-left">
+        <div class="story-counter-row">
+          <span class="section-tag">02 / NHỊP ĐẬP DỮ LIỆU 100MS</span>
+          <span class="story-cycle-counter mono" id="storyCycleCounter">GIAI ĐOẠN <strong>01</strong>/04</span>
         </div>
-        <div class="inno-card">
-          <span class="inno-idx">02</span>
-          <h4>Ước tính thời gian chạm ngưỡng</h4>
-          <p>Áp dụng Toán học 10 tính tốc độ dâng <code>v</code> và thời gian <code>T = (h_ngưỡng − h)/v</code> (ghi rõ ngoại suy tham khảo).</p>
+        <h2 class="story-main-title" data-blur-reveal="true">
+          Từ xung siêu âm đến <span class="serif-italic shimmer-text">cảnh báo sớm</span>
+        </h2>
+        <p class="story-lead">Cuộn trang hoặc chọn từng giai đoạn để quan sát tín hiệu đi qua vi điều khiển ESP32 Dual-Core:</p>
+        <div class="story-progress-dots" role="tablist" aria-label="4 giai đoạn xử lý dữ liệu">
+          <button type="button" class="sp-step active" role="tab" aria-selected="true" data-step="0">
+            <span class="mono">01</span>
+            <div><strong>Cảm nhận (ISR)</strong><small>Chu kỳ 100 ms · GPIO25/26</small></div>
+          </button>
+          <button type="button" class="sp-step" role="tab" aria-selected="false" data-step="1">
+            <span class="mono">02</span>
+            <div><strong>Lọc 4 tầng</strong><small>Giảm nhiễu σ: 0,85 → 0,21 cm</small></div>
+          </button>
+          <button type="button" class="sp-step" role="tab" aria-selected="false" data-step="2">
+            <span class="mono">03</span>
+            <div><strong>Toán học FloodMath</strong><small>Tốc độ v &amp; thời gian chạm T</small></div>
+          </button>
+          <button type="button" class="sp-step" role="tab" aria-selected="false" data-step="3">
+            <span class="mono">04</span>
+            <div><strong>Cảnh báo &amp; MQTT</strong><small>Relay GPIO27 · Độ trễ 0,82 s</small></div>
+          </button>
         </div>
-        <div class="inno-card">
-          <span class="inno-idx">03</span>
-          <h4>Lọc nhiễu 4 tầng</h4>
-          <p>Median 3 mẫu → xác nhận bước nhảy 1,2 cm → EMA α=0,6 → deadband 0,2 cm, giảm độ lệch chuẩn từ 0,85 xuống 0,21 cm.</p>
-        </div>
-        <div class="inno-card">
-          <span class="inno-idx">04</span>
-          <h4>Kết hợp Mực nước &amp; Mưa</h4>
-          <p>Hiệu chuẩn mốc khô FC-37 lưu Flash NVS, áp dụng hysteresis bật 20% / tắt 12% để chống nhấp nháy.</p>
-        </div>
-        <div class="inno-card">
-          <span class="inno-idx">05</span>
-          <h4>Cảnh báo 4 mức + Chống dao động</h4>
-          <p>An toàn / Theo dõi / Cảnh báo / Nguy hiểm. Relay bơm bật ≥2,8 cm, tắt ≤0,2 cm, cần 2 mẫu xác nhận, lỗi thì OFF.</p>
-        </div>
-        <div class="inno-card">
-          <span class="inno-idx">06</span>
-          <h4>Đo không chặn, đa lõi</h4>
-          <p>Ngắt CHANGE thay <code>pulseIn</code>; tách mạng sang Core 0 giúp màn hình TFT không bao giờ bị treo khi Wi-Fi chậm.</p>
-        </div>
-        <div class="inno-card">
-          <span class="inno-idx">07</span>
-          <h4>Cấu hình không cần nạp lại code</h4>
-          <p>Captive portal <code>LMK-TramNuoc</code>, mDNS <code>lmk-tram.local</code> đổi Wi-Fi, topic MQTT và hiệu chuẩn mưa ngay trên web.</p>
-        </div>
-        <div class="inno-card">
-          <span class="inno-idx">08</span>
-          <h4>MQTT Client tự cài đặt</h4>
-          <p>Tự viết giao thức MQTT 3.1.1 bằng C# (TcpClient) và JavaScript (WebSocket TLS) với cờ <code>retain</code>.</p>
-        </div>
-        <div class="inno-card">
-          <span class="inno-idx">09</span>
-          <h4>Nguồn UPS 5V + Mặt trời</h4>
-          <p>2 pin 18650 (18,5 Wh) + tấm pin 6V/6W duy trì hoạt động liên tục 5 giờ 12 phút khi mất điện lưới.</p>
+      </div>
+
+      <!-- Connected SVG Signal Tether + Morphing Stage Card -->
+      <div class="story-right-wrap">
+        <svg class="signal-tether-svg" viewBox="0 0 60 320" aria-hidden="true">
+          <path id="tetherPath" d="M 0,48 C 34,48 26,160 60,160" fill="none" stroke="url(#tetherGrad)" stroke-width="2.5" stroke-dasharray="6 4" />
+          <defs>
+            <linearGradient id="tetherGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#22d3ee" />
+              <stop offset="100%" stop-color="#34d399" />
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <div class="story-right">
+          <div class="story-stage-card is-active" data-stage="0">
+            <span class="stage-num display-font">01</span>
+            <span class="stage-badge mono">● ĐANG CHẠY · CHU KỲ 100 MS</span>
+            <h3>Đo khoảng cách không chạm bằng sóng siêu âm SRF05</h3>
+            <p>Vi điều khiển phát xung TRIG ở <code>GPIO25</code> và đo độ rộng xung phản hồi ECHO qua ngắt phần cứng tại <code>GPIO26</code> — không làm treo vòng lặp như hàm <code>pulseIn()</code>.</p>
+            <div class="stage-visual-svg">
+              <svg viewBox="0 0 360 72" aria-hidden="true">
+                <path class="wave-anim" d="M0,36 Q30,8 60,36 T120,36 T180,36 T240,36 T300,36 T360,36" fill="none" stroke="#22d3ee" stroke-width="2.2" />
+              </svg>
+            </div>
+            <div class="stage-metric mono">d = t_echo × 0,0343 / 2 (cm)</div>
+          </div>
+
+          <div class="story-stage-card" data-stage="1">
+            <span class="stage-num display-font">02</span>
+            <span class="stage-badge mono">● GIẢM 75,3% NHIỄU SÓNG</span>
+            <h3>Lọc 4 tầng: Median → Bước nhảy → EMA → Deadband</h3>
+            <p>Loại gai nhiễu tức thời bằng trung vị 3 mẫu, xác nhận bước nhảy 1,2 cm và làm mượt EMA (α = 0,6), đưa độ lệch chuẩn từ <strong>0,85 cm</strong> xuống chỉ còn <strong>0,21 cm</strong>.</p>
+            <div class="stage-visual-svg">
+              <svg viewBox="0 0 360 72" aria-hidden="true">
+                <path d="M0,45 L25,16 L50,56 L75,20 L100,48 L125,28 L150,42 L180,34 L210,36 L360,36" fill="none" stroke="rgba(249,115,22,0.5)" stroke-width="1.5" stroke-dasharray="4 3" />
+                <path d="M0,40 C90,38 150,36 360,36" fill="none" stroke="#10b981" stroke-width="2.8" />
+              </svg>
+            </div>
+            <div class="stage-metric mono">σ: 0,85 cm ──▶ 0,21 cm</div>
+          </div>
+
+          <div class="story-stage-card" data-stage="2">
+            <span class="stage-num display-font">03</span>
+            <span class="stage-badge mono">● TOÁN HỌC 10 · NGOẠI SUY</span>
+            <h3>Trả lời câu hỏi “Còn bao lâu chạm ngưỡng nguy hiểm?”</h3>
+            <p>Từ chuỗi mực nước theo thời gian thực, hệ thống tính tốc độ dâng <code>v</code> và ngoại suy tuyến tính thời gian chạm mốc <code>5,0 cm</code> kèm nhãn ước tính tham khảo.</p>
+            <div class="stage-visual-svg">
+              <svg viewBox="0 0 360 72" aria-hidden="true">
+                <line x1="10" y1="16" x2="350" y2="16" stroke="rgba(239,68,68,0.65)" stroke-width="1.5" stroke-dasharray="5 4" />
+                <path d="M10,60 L190,38" fill="none" stroke="#38bdf8" stroke-width="2.8" />
+                <line x1="190" y1="38" x2="340" y2="16" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="4 4" />
+                <circle cx="340" cy="16" r="4.5" fill="#ef4444" />
+              </svg>
+            </div>
+            <div class="stage-metric mono">T = (h_ngưỡng − h) / v</div>
+          </div>
+
+          <div class="story-stage-card" data-stage="3">
+            <span class="stage-num display-font">04</span>
+            <span class="stage-badge mono">● CORE 0 · MQTT + RELAY</span>
+            <h3>Phân cấp 4 mức cảnh báo &amp; Đẩy dữ liệu tức thời</h3>
+            <p>Đóng cắt bơm tự động qua Relay <code>GPIO27</code> (hysteresis 2,8/0,2 cm), vẽ TFT 60 FPS tại chỗ và gửi gói JSON 12 trường qua MQTT tới Windows &amp; iPhone chỉ trong <strong>0,82 giây</strong>.</p>
+            <div class="stage-visual-svg">
+              <svg viewBox="0 0 360 72" aria-hidden="true">
+                <rect x="8" y="18" width="90" height="36" rx="8" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" />
+                <rect x="135" y="18" width="90" height="36" rx="8" fill="rgba(16,185,129,0.16)" stroke="#10b981" />
+                <rect x="262" y="18" width="90" height="36" rx="8" fill="rgba(239,68,68,0.16)" stroke="#ef4444" />
+                <line x1="98" y1="36" x2="135" y2="36" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 3" class="wave-anim" />
+                <line x1="225" y1="36" x2="262" y2="36" stroke="#34d399" stroke-width="2" stroke-dasharray="4 3" class="wave-anim" />
+                <circle r="3.5" cy="36" fill="#22d3ee" class="packet-dot">
+                  <animate attributeName="cx" values="98;135;225;262" dur="2.2s" repeatCount="indefinite" />
+                </circle>
+              </svg>
+            </div>
+            <div class="stage-metric mono">98,9% gói thành công · 5h12' UPS</div>
+          </div>
         </div>
       </div>
     </div>
@@ -234,25 +333,25 @@
     <div class="container">
       <div class="section-header light-header">
         <span class="section-tag">02 · Mô phỏng trực quan &amp; FloodMath</span>
-        <h2>Phòng thí nghiệm ảo: Tương tác với trạm đo FloodWater</h2>
+        <h2 data-split="words">Phòng thí nghiệm ảo: Tương tác với trạm đo FloodWater</h2>
         <p>Điều chỉnh mực nước, tốc độ dâng và trạng thái mưa bên dưới để quan sát cách ESP32 tính toán toán học, phân cấp cảnh báo, đóng cắt relay và hiển thị trên màn hình TFT ST7789.</p>
       </div>
 
       <!-- Preset Buttons -->
-      <div class="sim-presets">
+      <div class="sim-presets" role="group" aria-label="Chọn kịch bản mô phỏng nhanh">
         <span class="preset-label">Kịch bản nhanh:</span>
-        <button class="preset-btn active" data-h="1.2" data-v="0.0" data-rain="5" data-err="false">1. Bình thường (An toàn)</button>
-        <button class="preset-btn" data-h="2.6" data-v="0.6" data-rain="45" data-err="false">2. Mưa vừa &amp; nước dâng</button>
-        <button class="preset-btn" data-h="4.1" data-v="0.9" data-rain="78" data-err="false">3. Cảnh báo + Bật bơm</button>
-        <button class="preset-btn" data-h="6.4" data-v="1.4" data-rain="92" data-err="false">4. Nguy hiểm (≥ 5,0 cm)</button>
-        <button class="preset-btn preset-danger" data-h="3.0" data-v="0.0" data-rain="20" data-err="true">5. Lỗi cảm biến SRF05</button>
+        <button class="preset-btn active" type="button" data-h="1.2" data-v="0.0" data-rain="5" data-err="false">1. Bình thường (An toàn)</button>
+        <button class="preset-btn" type="button" data-h="2.6" data-v="0.6" data-rain="45" data-err="false">2. Mưa vừa &amp; nước dâng</button>
+        <button class="preset-btn" type="button" data-h="4.1" data-v="0.9" data-rain="78" data-err="false">3. Cảnh báo + Bật bơm</button>
+        <button class="preset-btn" type="button" data-h="6.4" data-v="1.4" data-rain="92" data-err="false">4. Nguy hiểm (≥ 5,0 cm)</button>
+        <button class="preset-btn preset-danger" type="button" data-h="3.0" data-v="0.0" data-rain="20" data-err="true">5. Lỗi cảm biến SRF05</button>
       </div>
 
       <div class="sim-grid">
         <!-- Left: Controls + Water Tank Canvas -->
         <div class="sim-panel">
           <div class="tank-visual-wrap">
-            <canvas id="tankCanvas" width="460" height="290"></canvas>
+            <canvas id="tankCanvas" width="460" height="290" role="img" aria-label="Mô hình bể nước mô phỏng trạm đo SRF05, cảm biến mưa FC-37 và bơm relay"></canvas>
           </div>
 
           <div class="sim-controls">
@@ -299,23 +398,23 @@
           <div class="tft-bezel-card">
             <div class="tft-top-bar">
               <span class="tft-title">Màn hình tại trạm · TFT IPS ST7789 (1.47" · 320×172)</span>
-              <button class="boot-btn" id="btnBootPage" title="Nhấn nút BOOT (GPIO0) để chuyển trang">
-                <span class="boot-dot"></span><span id="tftPageLabel">Nút BOOT (Trang 1/4)</span>
+              <button class="boot-btn" id="btnBootPage" type="button" title="Nhấn nút BOOT (GPIO0) để chuyển trang">
+                <span class="boot-dot" aria-hidden="true"></span><span id="tftPageLabel">Nút BOOT (Trang 1/4)</span>
               </button>
             </div>
             <div class="tft-screen-frame">
-              <canvas id="tftCanvas" width="320" height="172"></canvas>
+              <canvas id="tftCanvas" width="320" height="172" role="img" aria-label="Mô phỏng màn hình TFT ST7789 hiển thị thông số trạm đo FloodWater"></canvas>
             </div>
-            <div class="tft-page-pills">
-              <button class="tft-pill active" data-page="0">1. Tổng quan</button>
-              <button class="tft-pill" data-page="1">2. Cảm biến</button>
-              <button class="tft-pill" data-page="2">3. Điều khiển</button>
-              <button class="tft-pill" data-page="3">4. Kết nối</button>
+            <div class="tft-page-pills" role="tablist" aria-label="Chọn trang màn hình TFT">
+              <button class="tft-pill active" type="button" role="tab" aria-selected="true" data-page="0">1. Tổng quan</button>
+              <button class="tft-pill" type="button" role="tab" aria-selected="false" data-page="1">2. Cảm biến</button>
+              <button class="tft-pill" type="button" role="tab" aria-selected="false" data-page="2">3. Điều khiển</button>
+              <button class="tft-pill" type="button" role="tab" aria-selected="false" data-page="3">4. Kết nối</button>
             </div>
           </div>
 
           <!-- FloodMath Calculation Box -->
-          <div class="math-telemetry-card">
+          <div class="math-telemetry-card" aria-live="polite">
             <div class="math-card-head">
               <h4>Toán học ứng dụng (FloodMath) &amp; Trạng thái Relay</h4>
               <span class="status-pill" id="simAlertBadge">AN TOÀN</span>
@@ -363,25 +462,25 @@
     <div class="container">
       <div class="section-header">
         <span class="section-tag">03 · Kỹ thuật phần cứng &amp; Thuật toán</span>
-        <h2>Thiết kế mạch tối ưu, lọc nhiễu đa tầng &amp; nguồn UPS mặt trời</h2>
+        <h2 data-split="words">Thiết kế mạch tối ưu, lọc nhiễu đa tầng &amp; nguồn UPS mặt trời</h2>
         <p>Mọi linh kiện đều phổ thông, dễ thay thế và được bố trí tách biệt khoang khô để đảm bảo an toàn điện khi thử nghiệm với nước.</p>
       </div>
 
-      <div class="tabs-bar">
-        <button class="tab-btn active" data-tab="tab-components">Linh kiện &amp; Sơ đồ chân (GPIO)</button>
-        <button class="tab-btn" data-tab="tab-filtering">Thuật toán lọc nhiễu 4 tầng</button>
-        <button class="tab-btn" data-tab="tab-power">Nguồn UPS 5V &amp; Năng lượng mặt trời</button>
+      <div class="tabs-bar" role="tablist" aria-label="Chi tiết kỹ thuật phần cứng">
+        <button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="tab-components" id="tab-btn-components" data-tab="tab-components">Linh kiện &amp; Sơ đồ chân (GPIO)</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-filtering" id="tab-btn-filtering" data-tab="tab-filtering">Thuật toán lọc nhiễu 4 tầng</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-power" id="tab-btn-power" data-tab="tab-power">Nguồn UPS 5V &amp; Năng lượng mặt trời</button>
       </div>
 
       <!-- Tab 1: Components & Wiring -->
-      <div class="tab-panel active" id="tab-components">
+      <div class="tab-panel active" id="tab-components" role="tabpanel" aria-labelledby="tab-btn-components">
         <div class="hw-visuals-grid">
           <div class="hw-img-card">
-            <img src="assets/hardware-grid.jpg" alt="9 linh kiện chính của hệ thống FloodWater" class="zoomable" />
+            <img src="assets/hardware-grid.jpg" alt="9 linh kiện chính của hệ thống FloodWater" class="zoomable hw-img-dark" loading="lazy" />
             <div class="hw-img-caption">Bộ linh kiện phần cứng thực tế của trạm FloodWater</div>
           </div>
           <div class="hw-img-card">
-            <img src="assets/circuit-diagram.png" alt="Sơ đồ nối dây mạch FloodWater trên Cirkit Designer" class="zoomable" />
+            <img src="assets/circuit-diagram.png" alt="Sơ đồ nối dây mạch FloodWater trên Cirkit Designer" class="zoomable" loading="lazy" />
             <div class="hw-img-caption">Sơ đồ nguyên lý kết nối ESP32, SRF05, FC-37, ST7789, Relay và khối UPS 5V</div>
           </div>
         </div>
@@ -435,7 +534,7 @@
       </div>
 
       <!-- Tab 2: Filtering Pipeline -->
-      <div class="tab-panel" id="tab-filtering">
+      <div class="tab-panel" id="tab-filtering" role="tabpanel" aria-labelledby="tab-btn-filtering">
         <div class="filter-pipeline-card">
           <h3>Chuỗi xử lý và lọc nhiễu tín hiệu siêu âm</h3>
           <p>Khi mặt nước gợn sóng nhẹ, dữ liệu thô có độ lệch chuẩn tới <strong>0,85 cm</strong>. Sau khi qua 4 bước lọc tại ESP32, độ lệch chuẩn giảm xuống còn <strong>0,21 cm</strong> và loại bỏ hoàn toàn hiện tượng nhảy cảnh báo giả.</p>
@@ -445,19 +544,25 @@
               <h4>Kiểm tra hợp lệ</h4>
               <p>Loại bỏ mẫu echo &gt; 18.000 µs, ngoài dải 2–300 cm hoặc timeout &gt; 45 ms. Quá 3 lần hỏng liên tiếp → gắn cờ <code>LỖI SRF05</code>.</p>
             </div>
-            <div class="pipe-arrow">→</div>
+            <div class="pipe-arrow" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </div>
             <div class="pipe-step">
               <span class="pipe-badge">Bước 2 · Median 3</span>
               <h4>Lọc trung vị 3 mẫu</h4>
               <p>Lấy giá trị ở giữa của 3 lần đo gần nhất để triệt tiêu tức thời các gai nhiễu đơn lẻ do bọt khí hoặc sóng phản xạ sai.</p>
             </div>
-            <div class="pipe-arrow">→</div>
+            <div class="pipe-arrow" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </div>
             <div class="pipe-step">
               <span class="pipe-badge">Bước 3 · Jump Confirm</span>
               <h4>Xác nhận bước nhảy</h4>
               <p>Nếu khoảng cách thay đổi đột ngột ≥ 1,2 cm, hệ thống yêu cầu 3 mẫu liên tiếp xác nhận trước khi chấp nhận mức mới.</p>
             </div>
-            <div class="pipe-arrow">→</div>
+            <div class="pipe-arrow" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </div>
             <div class="pipe-step">
               <span class="pipe-badge">Bước 4 · EMA &amp; Deadband</span>
               <h4>EMA (α = 0,6) + 0,2 cm</h4>
@@ -479,20 +584,20 @@
       </div>
 
       <!-- Tab 3: Power & Solar UPS -->
-      <div class="tab-panel" id="tab-power">
+      <div class="tab-panel" id="tab-power" role="tabpanel" aria-labelledby="tab-btn-power">
         <div class="power-grid">
           <div class="power-summary-card">
             <h3>Chuỗi cấp nguồn dự phòng UPS 5V + Mặt trời</h3>
             <div class="power-flow">
-              <span>Tấm pin 6V (5–6W)</span>
-              <span>→</span>
-              <span>Mạch sạc 1S (BMS/MPPT)</span>
-              <span>→</span>
-              <span>2× Pin 18650 (18,5 Wh)</span>
-              <span>→</span>
-              <span>Nâng áp 5V (≥ 1A)</span>
-              <span>→</span>
-              <span>ESP32 + TFT + Cảm biến</span>
+              <span class="pf-node">Tấm pin 6V (5–6W)</span>
+              <span class="pf-arrow" aria-hidden="true">→</span>
+              <span class="pf-node">Mạch sạc 1S (BMS/MPPT)</span>
+              <span class="pf-arrow" aria-hidden="true">→</span>
+              <span class="pf-node">2× Pin 18650 (18,5 Wh)</span>
+              <span class="pf-arrow" aria-hidden="true">→</span>
+              <span class="pf-node">Nâng áp 5V (≥ 1A)</span>
+              <span class="pf-arrow" aria-hidden="true">→</span>
+              <span class="pf-node">ESP32 + TFT + Cảm biến</span>
             </div>
             <p class="power-note">Lưu ý an toàn: Nguồn cấp cho máy bơm 5V–3W được tách riêng khỏi mạch điều khiển ESP32 và có bảo vệ quá dòng/quá xả, cầu chì PTC.</p>
           </div>
@@ -541,14 +646,14 @@
     <div class="container">
       <div class="section-header light-header">
         <span class="section-tag">04 · Hệ sinh thái phần mềm</span>
-        <h2>Theo dõi mọi lúc trên Windows, iPhone và màn hình tại trạm</h2>
+        <h2 data-split="words">Theo dõi mọi lúc trên Windows, iPhone và màn hình tại trạm</h2>
         <p>Hai ứng dụng trên máy tính và điện thoại đều tự cài đặt giao thức MQTT 3.1.1 để kết nối qua Broker, giúp giám sát từ xa ngay cả khi không chung mạng Wi-Fi.</p>
       </div>
 
       <div class="software-showcase">
         <div class="sw-card sw-wide">
           <div class="sw-media">
-            <img src="assets/app-windows-clean.png" alt="Giao diện phần mềm FloodWater Desktop trên Windows" class="zoomable" />
+            <img src="assets/app-windows-clean.png" alt="Giao diện phần mềm FloodWater Desktop trên Windows" class="zoomable" loading="lazy" />
           </div>
           <div class="sw-body">
             <div class="sw-badges">
@@ -563,7 +668,7 @@
 
         <div class="sw-card">
           <div class="sw-media sw-phone-wrap">
-            <img src="assets/app-iphone.jpg" alt="Ứng dụng FloodWater trên iPhone" class="zoomable sw-phone-img" />
+            <img src="assets/app-iphone.jpg" alt="Ứng dụng FloodWater trên iPhone" class="zoomable sw-phone-img" loading="lazy" />
           </div>
           <div class="sw-body">
             <div class="sw-badges">
@@ -578,7 +683,7 @@
 
         <div class="sw-card">
           <div class="sw-media">
-            <img src="assets/firmware-ide.png" alt="Mã nguồn Firmware ESP32 trên Arduino IDE" class="zoomable" />
+            <img src="assets/firmware-ide.png" alt="Mã nguồn Firmware ESP32 trên Arduino IDE" class="zoomable" loading="lazy" />
           </div>
           <div class="sw-body">
             <div class="sw-badges">
@@ -592,22 +697,34 @@
         </div>
       </div>
     </div>
+    <div class="wave-divider wave-dark-to-light" aria-hidden="true">
+      <svg viewBox="0 0 1440 64" preserveAspectRatio="none">
+        <path class="wave-path wave-back" d="M0,32 C300,62 600,6 900,36 C1140,58 1320,18 1440,34 L1440,64 L0,64 Z" />
+        <path class="wave-path wave-front" d="M0,46 C260,18 580,58 920,30 C1180,10 1340,42 1440,46 L1440,64 L0,64 Z" />
+      </svg>
+    </div>
   </section>
 
   <!-- Section 5: Prototype Evolution & Experimental Results -->
-  <section class="section section-light" id="experiments">
+  <section class="section section-light editorial-grid-bg" id="experiments">
     <div class="container">
-      <div class="section-header">
-        <span class="section-tag">05 · Quá trình chế tạo &amp; Kiểm chứng thực nghiệm</span>
-        <h2>3 vòng cải tiến nguyên mẫu và kết quả đo đối chứng</h2>
-        <p>Mỗi phiên bản đều được thử nghiệm có đối chứng bằng thước đo và kịch bản lỗi thực tế để khắc phục các lỗi kỹ thuật cốt lõi.</p>
+      <div class="exp-hero-banner">
+        <div class="section-header">
+          <span class="section-tag">05 · Quá trình chế tạo &amp; Kiểm chứng thực nghiệm</span>
+          <h2 data-blur-reveal="true">3 vòng cải tiến nguyên mẫu &amp; <span class="serif-italic accent-serif-dark">số liệu đối chứng</span></h2>
+          <p>Mỗi phiên bản đều được thử nghiệm có đối chứng bằng thước đo và kịch bản lỗi thực tế để khắc phục các lỗi kỹ thuật cốt lõi.</p>
+        </div>
+        <div class="exp-hero-stat">
+          <span class="exp-big-num mono count-up" data-target="0.62" data-decimals="2" data-suffix=" cm">0,62 cm</span>
+          <span class="exp-big-sub">Sai số tuyệt đối trung bình (MAE) trên 120 mẫu thử nghiệm (ngưỡng mục tiêu ≤ 1,50 cm)</span>
+        </div>
       </div>
 
       <!-- Prototype Evolution v1 -> v2 -> v3 -->
       <div class="proto-timeline">
         <div class="proto-card">
           <div class="proto-img-box">
-            <img src="assets/proto-v1.jpg" alt="Nguyên mẫu FloodWater phiên bản 1" class="zoomable" />
+            <img src="assets/proto-v1.jpg" alt="Nguyên mẫu FloodWater phiên bản 1" class="zoomable" loading="lazy" />
             <span class="proto-ver">Phiên bản v1</span>
           </div>
           <div class="proto-info">
@@ -619,7 +736,7 @@
 
         <div class="proto-card">
           <div class="proto-img-box">
-            <img src="assets/proto-v2.jpg" alt="Nguyên mẫu FloodWater phiên bản 2" class="zoomable" />
+            <img src="assets/proto-v2.jpg" alt="Nguyên mẫu FloodWater phiên bản 2" class="zoomable" loading="lazy" />
             <span class="proto-ver">Phiên bản v2</span>
           </div>
           <div class="proto-info">
@@ -631,7 +748,7 @@
 
         <div class="proto-card">
           <div class="proto-img-box">
-            <img src="assets/proto-v3.jpg" alt="Nguyên mẫu FloodWater phiên bản 3 hoàn thiện" class="zoomable" />
+            <img src="assets/proto-v3.jpg" alt="Nguyên mẫu FloodWater phiên bản 3 hoàn thiện" class="zoomable" loading="lazy" />
             <span class="proto-ver ver-final">Phiên bản v3 (Hoàn thiện)</span>
           </div>
           <div class="proto-info">
@@ -652,7 +769,7 @@
             </div>
             <span class="badge badge-success">MAE = 0,62 cm (&lt; 1,5 cm)</span>
           </div>
-          <canvas id="calibrationChart" width="560" height="300"></canvas>
+          <canvas id="calibrationChart" width="560" height="300" role="img" aria-label="Biểu đồ so sánh mực nước giữa thước đối chứng và trạm đo FloodWater ở 6 mức từ 2 đến 12 cm"></canvas>
         </div>
 
         <div class="table-card no-margin">
@@ -794,7 +911,7 @@
     <div class="container">
       <div class="section-header light-header">
         <span class="section-tag">06 · Tác giả &amp; Đơn vị thực hiện</span>
-        <h2>Nhóm nghiên cứu KHKT Lớp 10A8 — THPT Hoành Bồ</h2>
+        <h2 data-split="words">Nhóm nghiên cứu KHKT Lớp 10A8 — THPT Hoành Bồ</h2>
         <p>Dự án được thực hiện tại Quảng Ninh (11/2026) với mong muốn ứng dụng kiến thức liên môn Toán học 10 – Vật lý – Tin học – Công nghệ để góp phần giảm thiểu rủi ro ngập lụt và tai nạn đuối nước.</p>
       </div>
 
@@ -832,16 +949,29 @@
             <p>Hệ thống IoT giám sát mực nước, theo dõi mưa &amp; cảnh báo nguy cơ ngập</p>
           </div>
         </div>
-        <div class="footer-quote">
+        <div class="footer-quote serif-italic">
           “Chúng em làm ra thiết bị này với mong muốn những tai nạn về ngập lụt, đuối nước dần phai mờ, để khoa học kỹ thuật học đường thực sự hữu ích cho cộng đồng.”
         </div>
       </footer>
+      <div class="footer-monumental display-font" aria-hidden="true">FLOODWATER</div>
     </div>
   </section>
+  </main>
+
+  <!-- Fixed Circular Scroll Progress Ring -->
+  <button class="scroll-ring-btn" id="scrollRingBtn" type="button" aria-label="Cuộn lên đầu trang" title="Lên đầu trang">
+    <svg viewBox="0 0 44 44" aria-hidden="true">
+      <circle cx="22" cy="22" r="19" class="ring-bg" />
+      <circle cx="22" cy="22" r="19" class="ring-fill" id="scrollRingCircle" />
+    </svg>
+    <svg class="ring-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
 
   <!-- Image Lightbox Modal -->
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox-close" id="lightboxClose" aria-label="Đóng ảnh">&times;</button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Đóng xem ảnh">&times;</button>
     <img src="" alt="" id="lightboxImg" />
     <p id="lightboxCaption"></p>
   </div>
